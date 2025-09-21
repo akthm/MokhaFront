@@ -1,0 +1,18 @@
+/* Tailwind v4 entry */
+@import "tailwindcss";
+
+
+/* Optional: define design tokens with @theme (v4) */
+@theme {
+--brand: #0ea5e9; /* sky-500 */
+--brand-600: #0284c7;
+}
+
+
+/* App-level utilities (optional) */
+:root { color-scheme: light dark; }
+html, body, #root { height: 100%; }
+
+
+/* Scrollbar polish (optional) */
+* { scrollbar-width: thin; }
