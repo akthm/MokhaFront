@@ -34,12 +34,13 @@ export default function Patients() {
         const data = await api<Patient[]>('/api/patients')
         console.log(data) // TODO  REMOVE
         setPatients(data)
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error('Failed to fetch patients:', err)
         let msg = 'Failed to fetch patients'
-        if (err.status === 401) {
+        const apiErr = err as { status?: number }
+        if (apiErr.status === 401) {
           msg = 'Unauthorized. Please log in again.'
-        } else if (err.status === 500) {
+        } else if (apiErr.status === 500) {
           msg = 'Server error while fetching patients.'
         }
         setError(msg)
@@ -96,9 +97,9 @@ export default function Patients() {
       setEditingPatient(null)
       toast.success(editingPatient ? 'Patient updated successfully' : 'Patient added successfully')
 
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Failed to save patient:', err)
-      setError(err.message || 'Failed to save patient')
+      setError((err as { message?: string }).message || 'Failed to save patient')
     } finally {
       setIsSubmitting(false)
     }
@@ -125,9 +126,9 @@ export default function Patients() {
       
       setPatients(prev => prev.filter(p => p.id !== deleteConfirm.patient!.id))
       setDeleteConfirm({ isOpen: false, patient: null, isLoading: false })
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Failed to delete patient:', err)
-      setError(err.message || 'Failed to delete patient')
+      setError((err as { message?: string }).message || 'Failed to delete patient')
       setDeleteConfirm(prev => ({ ...prev, isLoading: false }))
     }
   }

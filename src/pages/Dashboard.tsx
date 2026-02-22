@@ -25,7 +25,7 @@ export default function Dashboard() {
       
       setIsPatientModalOpen(false)
       // Optionally show success message or refresh data
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Failed to add patient:', err)
       // Handle error - could show toast notification
     } finally {

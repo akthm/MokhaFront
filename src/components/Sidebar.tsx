@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { useBFFAuth } from '../auth/BFFAuthProvider'
+import { useBFFAuth } from '../auth/useBFFAuth'
 
 
 type Props = { open: boolean; onClose: () => void }

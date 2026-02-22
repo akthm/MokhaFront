@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { useBFFAuth } from '../auth/BFFAuthProvider'
+import { useBFFAuth } from '../auth/useBFFAuth'
 
 export const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { authenticated, loading, login } = useBFFAuth()

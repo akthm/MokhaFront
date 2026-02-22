@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom'
 import HamburgerButton from '../components/HamburgerButton'
 import Sidebar from '../components/Sidebar'
 import ThemeToggle from '../components/ThemeToggle'
-import { useBFFAuth } from '../auth/BFFAuthProvider'
+import { useBFFAuth } from '../auth/useBFFAuth'
 import { ToastContainer } from 'react-toastify'
 
 

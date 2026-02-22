@@ -101,7 +101,7 @@ export async function getConfig(): Promise<AppConfig> {
   if (!configPromise) {
     configPromise = (async () => {
       // Check for injected config first
-      const injectedConfig = (window as any).__APP_CONFIG__ as Partial<AppConfig> | undefined
+      const injectedConfig = (window as unknown as Record<string, unknown>).__APP_CONFIG__ as Partial<AppConfig> | undefined
       
       // Load runtime config
       const runtimeConfig = await loadRuntimeConfig()

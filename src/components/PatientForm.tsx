@@ -73,7 +73,7 @@ export default function PatientForm({ patient, onSubmit, onCancel, isLoading = f
 
     // Phone validation
     if (formData.phone && formData.phone.trim()) {
-      const phoneRegex = /^\+?[\d\s\-\(\)]{10,}$/
+      const phoneRegex = /^\+?[\d\s\-()]{10,}$/
       if (!phoneRegex.test(formData.phone.trim())) {
         newErrors.phone = 'Please enter a valid phone number (at least 10 digits)'
       }
@@ -94,7 +94,7 @@ export default function PatientForm({ patient, onSubmit, onCancel, isLoading = f
 
     // Emergency contact validation
     if (formData.emergencyContact && formData.emergencyContact.trim()) {
-      const emergencyPhoneRegex = /^\+?[\d\s\-\(\)]{10,}$/
+      const emergencyPhoneRegex = /^\+?[\d\s\-()]{10,}$/
       if (!emergencyPhoneRegex.test(formData.emergencyContact.trim())) {
         newErrors.emergencyContact = 'Please enter a valid emergency contact number'
       }

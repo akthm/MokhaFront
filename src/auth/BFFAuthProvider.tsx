@@ -7,8 +7,9 @@
  * - Authentication state is determined by calling /auth/userinfo
  * - Login/logout are simple redirects to BFF endpoints
  */
-import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react'
+import React, { useEffect, useState, useCallback, useRef } from 'react'
 import { getConfigSync } from '../lib/config'
+import { BFFAuthContext } from './BFFAuthContext'
 
 // =============================================================================
 // Types
@@ -43,12 +44,6 @@ export interface BFFAuthState {
   /** Force refresh of user info from server */
   refresh: () => Promise<void>
 }
-
-// =============================================================================
-// Context
-// =============================================================================
-
-const BFFAuthContext = createContext<BFFAuthState | undefined>(undefined)
 
 // =============================================================================
 // Configuration (from runtime config)
@@ -134,7 +129,7 @@ async function fetchUserInfo(): Promise<BFFUser | null> {
     if (!response.ok) {
       // Server error - throw to be caught by refresh()
       const error = new Error(`Failed to fetch user info: ${response.status} ${response.statusText}`)
-      ;(error as any).status = response.status
+      ;(error as unknown as Record<string, unknown>).status = response.status
       throw error
     }
     
@@ -167,7 +162,7 @@ async function fetchUserInfo(): Promise<BFFUser | null> {
     clearTimeout(timeoutId)
     if ((error as Error).name === 'AbortError') {
       const timeoutError = new Error('User info request timed out')
-      ;(timeoutError as any).isTimeout = true
+      ;(timeoutError as unknown as Record<string, unknown>).isTimeout = true
       throw timeoutError
     }
     throw error
@@ -220,7 +215,7 @@ export const BFFAuthProvider: React.FC<BFFAuthProviderProps> = ({
       previousAuthState.current = isAuthenticated
       
     } catch (err) {
-      const error = err as any
+      const error = err as { status?: number; isTimeout?: boolean; message?: string }
       console.error('[BFFAuth] Failed to refresh user info:', err)
       
       // Differentiate error types:
@@ -242,7 +237,7 @@ export const BFFAuthProvider: React.FC<BFFAuthProviderProps> = ({
         // Timeout - don't clear user, they might still be authenticated
         console.warn('[BFFAuth] Timeout during refresh, keeping current user state')
         setError('Connection timeout - will retry')
-      } else if (error.status >= 500) {
+      } else if (error.status && error.status >= 500) {
         // Server error - don't clear user
         console.warn('[BFFAuth] Server error during refresh, keeping current user state')
         setError('Server temporarily unavailable')
@@ -334,31 +329,5 @@ export const BFFAuthProvider: React.FC<BFFAuthProviderProps> = ({
     </BFFAuthContext.Provider>
   )
 }
-
-// =============================================================================
-// Hook
-// =============================================================================
-
-export function useBFFAuth(): BFFAuthState {
-  const context = useContext(BFFAuthContext)
-  if (context === undefined) {
-    throw new Error('useBFFAuth must be used within a BFFAuthProvider')
-  }
-  return context
-}
-
-// =============================================================================
-// Compatibility Layer
-// =============================================================================
-// These exports maintain API compatibility with the old KeycloakProvider
-
-/** @deprecated Use BFFUser instead */
-export type User = BFFUser
-
-/** @deprecated Use useBFFAuth instead */
-export const useKeycloak = useBFFAuth
-
-/** @deprecated Use BFFAuthProvider instead */
-export const KeycloakProvider = BFFAuthProvider
 
 export default BFFAuthProvider

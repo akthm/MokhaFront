@@ -5,7 +5,7 @@
  * No token handling - uses cookie-based sessions.
  */
 import React, { useEffect } from 'react'
-import { useBFFAuth } from '../auth/BFFAuthProvider'
+import { useBFFAuth } from '../auth/useBFFAuth'
 
 interface BFFRequireAuthProps {
   children: React.ReactNode

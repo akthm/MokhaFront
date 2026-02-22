@@ -128,9 +128,10 @@ export async function api<T = unknown>(
   }
   
   if (!response.ok) {
+    const bodyRecord = body as Record<string, unknown> | null
     throw {
       status: response.status,
-      message: (body as any)?.error ?? (body as any)?.message ?? response.statusText,
+      message: (bodyRecord?.error as string) ?? (bodyRecord?.message as string) ?? response.statusText,
       body,
     } as ApiError
   }
