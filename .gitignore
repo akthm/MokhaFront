@@ -18,7 +18,6 @@ Thumbs.db
 !.vscode/extensions.json
 *.swp
 
-docker/
 # ─── Env Configs ─────────────────────────────────────
 *.env
 .env
