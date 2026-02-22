@@ -1,7 +1,32 @@
+# Dependencies
 node_modules
+
+# Build outputs
 dist
+
+# Git
 .git
 .gitignore
-Dockerfile
-docker-compose.yml
+
+# Docker files (not needed in build context)
+Dockerfile*
+docker-compose*.yaml
+docker-compose*.yml
+
+# Logs and temp files
 *.log
+*.tmp
+.DS_Store
+
+# IDE
+.vscode
+.idea
+
+# Test files
+*.test.ts
+*.spec.ts
+__tests__
+
+# Documentation
+*.md
+!README.md

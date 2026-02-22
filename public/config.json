@@ -1,0 +1,9 @@
+{
+  "apiBaseUrl": "",
+  "authMode": "bff",
+  "loginUrl": "/auth/login",
+  "logoutUrl": "/auth/logout",
+  "userInfoUrl": "/auth/userinfo",
+  "csrfEndpoint": "/auth/csrf",
+  "environment": "production"
+}

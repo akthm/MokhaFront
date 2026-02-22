@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react'
-import { api } from '../lib/jwt-http'
+import { api } from '../lib/http'
 import type { Patient } from '../types/patient'
 import Modal from '../components/Modal'
 import PatientForm from '../components/PatientForm'
@@ -36,7 +36,13 @@ export default function Patients() {
         setPatients(data)
       } catch (err: any) {
         console.error('Failed to fetch patients:', err)
-        setError(err.message || 'Failed to fetch patients')
+        let msg = 'Failed to fetch patients'
+        if (err.status === 401) {
+          msg = 'Unauthorized. Please log in again.'
+        } else if (err.status === 500) {
+          msg = 'Server error while fetching patients.'
+        }
+        setError(msg)
       } finally {
         setLoading(false)
       }

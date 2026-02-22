@@ -3,7 +3,7 @@ import StatCard from '../components/StatCard'
 import AddPatientButton from '../components/AddPatientButton'
 import Modal from '../components/Modal'
 import PatientForm from '../components/PatientForm'
-import { api } from '../lib/jwt-http'
+import { api } from '../lib/http'
 import type { Patient } from '../types/patient'
 
 export default function Dashboard() {

@@ -5,13 +5,17 @@ import Dashboard from './pages/Dashboard'
 import Reports from './pages/Reports'
 import Settings from './pages/Settings'
 import Patients from './pages/Patients'
-import LoginPage from './pages/Login'
+import { useEffect } from 'react'
 
 
 export default function App() {
+    useEffect(() => {
+        console.log('[App] Mounted')
+        return () => console.log('[App] Unmounted')
+    }, [])
+    
     return (
         <Routes>
-            <Route path="/login" element={<LoginPage />} />
             <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
                 <Route index element={<Dashboard />} />
                 <Route path="patients" element={<Patients />} />

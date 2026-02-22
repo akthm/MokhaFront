@@ -3,14 +3,14 @@ import { Outlet } from 'react-router-dom'
 import HamburgerButton from '../components/HamburgerButton'
 import Sidebar from '../components/Sidebar'
 import ThemeToggle from '../components/ThemeToggle'
-import { useAuth } from '../auth/AuthProvider'
+import { useBFFAuth } from '../auth/BFFAuthProvider'
 import { ToastContainer } from 'react-toastify'
 
 
 export default function AppLayout() {
 const [open, setOpen] = useState(false)
-const Authctx = useAuth();
-const user = Authctx?.user?.username;
+const { user } = useBFFAuth()
+const username = user?.username || user?.email || 'User'
 
 
 // Close the drawer on desktop widths
@@ -28,7 +28,7 @@ return (
 <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-3 py-2 border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-950/80 backdrop-blur">
 <div className="flex items-center">
 <HamburgerButton open={open} onToggle={() => setOpen(v => !v)} />
-<h1 className="ml-2 text-lg font-semibold">Welcome {user}</h1>
+<h1 className="ml-2 text-lg font-semibold">Welcome {username}</h1>
 </div>
 <ThemeToggle />
 </header>

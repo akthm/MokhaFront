@@ -1,10 +1,10 @@
 import { NavLink } from 'react-router-dom'
-import { useAuth } from '../auth/AuthProvider'
+import { useBFFAuth } from '../auth/BFFAuthProvider'
 
 
 type Props = { open: boolean; onClose: () => void }
 export default function Sidebar({ open, onClose }: Props) {
-    const { logout } = useAuth ();
+    const { logout } = useBFFAuth();
 return (
 <>
 {/* Backdrop on mobile */}
